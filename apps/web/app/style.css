@@ -1,0 +1,296 @@
+body {
+	margin: 0;
+	background: #ffedd4;
+	color: #163f28;
+	font:
+		18px Arial,
+		sans-serif;
+}
+header,
+footer {
+	padding: 24px 7vw;
+}
+header {
+	font:
+		bold 32px Georgia,
+		serif;
+}
+i,
+strong {
+	color: #39601e;
+}
+main.hero {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	margin: auto;
+	width: 86%;
+	max-width: 1300px;
+	min-height: 75vh;
+}
+h1 {
+	font:
+		bold clamp(46px, 6vw, 94px) / 1 Georgia,
+		serif;
+	letter-spacing: -0.055em;
+	margin: 24px 0;
+}
+p {
+	line-height: 1.6;
+	max-width: 410px;
+}
+img {
+	width: 42%;
+	height: auto;
+	mix-blend-mode: multiply;
+}
+form {
+	display: flex;
+	background: white;
+	border-radius: 40px;
+	padding: 6px;
+	max-width: 420px;
+	margin: 30px 0 14px;
+}
+input,
+button {
+	font:
+		bold 15px Arial,
+		sans-serif;
+	border: 0;
+	border-radius: 32px;
+	padding: 17px 16px;
+}
+input {
+	width: 0;
+	flex: 1;
+}
+button {
+	background: #194f32;
+	color: white;
+	cursor: pointer;
+}
+footer,
+div {
+	font-size: 14px;
+}
+div {
+	min-height: 32px;
+}
+@media (max-width: 760px) {
+	main.hero {
+		flex-direction: column;
+		text-align: center;
+	}
+	img {
+		width: 75%;
+	}
+	header {
+		text-align: center;
+	}
+	button,
+	input {
+		padding: 15px 10px;
+		font-size: 14px;
+	}
+}
+a {
+	color: inherit;
+}
+nav {
+	float: right;
+	font:
+		bold 15px Arial,
+		sans-serif;
+	padding: 10px;
+}
+.desk {
+	width: min(90%, 820px);
+	margin: 6vh auto;
+}
+.desk form {
+	max-width: none;
+	flex-wrap: wrap;
+	border-radius: 24px;
+}
+.desk input {
+	min-width: 125px;
+}
+article {
+	background: #fffaf2;
+	padding: 18px;
+	border-radius: 18px;
+	margin: 10px 0;
+	overflow-wrap: anywhere;
+}
+article button {
+	padding: 10px;
+	margin: 4px;
+}
+@media (max-width: 600px) {
+	nav {
+		float: none;
+	}
+	.desk form {
+		flex-direction: column;
+	}
+	.desk input {
+		width: auto;
+	}
+}
+.desk label {
+	display: inline-flex;
+	align-items: center;
+	padding: 10px;
+	flex-wrap: wrap;
+}
+.desk input {
+	max-width: 100%;
+}
+.desk button {
+	margin: 3px;
+}
+.desk article input {
+	width: 145px;
+	background: #fff1de;
+}
+.desk select {
+	padding: 10px;
+}
+.desk button:disabled {
+	opacity: 0.6;
+}
+.desk h2 {
+	margin-top: 2em;
+}
+details {
+	margin: 16px 0;
+	padding: 14px;
+	background: #fff9ee;
+	border-radius: 14px;
+	overflow-wrap: anywhere;
+}
+summary {
+	cursor: pointer;
+	font-weight: bold;
+}
+.desk form {
+	align-items: center;
+	gap: 8px;
+}
+.desk label {
+	max-width: 95%;
+}
+:is(.desk article) :where(img) {
+	display: block;
+	object-fit: cover;
+	margin-bottom: 10px;
+}
+
+.desk p {
+	max-width: 100%;
+}
+main:lang(ta) h1 {
+	font-size: clamp(32px, 4vw, 58px);
+	line-height: 1.5;
+	letter-spacing: 0;
+}
+
+dialog {
+	color: #163f28;
+	background: #fff9ef;
+	border: 0;
+	padding: 32px;
+	border-radius: 20px;
+	max-width: min(460px, 80%);
+}
+dialog::backdrop {
+	background: #132c2480;
+}
+.desk article span {
+	display: inline-block;
+	padding: 6px 12px 6px 0;
+}
+.desk summary {
+	text-transform: capitalize;
+}
+.desk article {
+	overflow-wrap: anywhere;
+}
+
+.harvest {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(125px, 1fr));
+	gap: 12px;
+}
+.harvest figure {
+	margin: 0;
+	background: #fff9ef;
+	border-radius: 18px;
+	overflow: hidden;
+}
+.harvest figcaption {
+	padding: 12px;
+	font-weight: bold;
+	font-size: 15px;
+}
+.harvest img,
+:is(.desk article) :where(img) {
+	width: 100%;
+	height: 155px;
+	object-fit: cover;
+	mix-blend-mode: normal;
+}
+:is(.desk article) :where(img) {
+	border-radius: 16px;
+	height: 210px;
+}
+.story {
+	display: flex;
+	align-items: center;
+	gap: 24px;
+	margin: 38px 0;
+}
+.story img {
+	width: 48%;
+}
+@media (max-width: 620px) {
+	.story {
+		display: block;
+	}
+	.story img {
+		width: 100%;
+	}
+	.desk label {
+		min-width: 0;
+	}
+	.desk input {
+		box-sizing: border-box;
+	}
+}
+@media (min-width: 761px) {
+	header {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+	}
+}
+@media print {
+	body:has(.invoice) * {
+		visibility: hidden;
+	}
+	body .invoice,
+	body .invoice * {
+		visibility: visible;
+	}
+	body .invoice {
+		position: absolute;
+		top: 0;
+		left: 0;
+		background: white;
+		width: 100%;
+	}
+	.invoice button {
+		display: none;
+	}
+}

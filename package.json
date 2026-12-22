@@ -1,0 +1,55 @@
+{
+	"name": "vayal-fresh",
+	"private": true,
+	"workspaces": [
+		"apps/*",
+		"packages/*"
+	],
+	"dependencies": {
+		"@biomejs/biome": "^2.6.11",
+		"@electric-sql/pglite": "^0.6.3",
+		"@electric-sql/pglite-postgis": "^0.3.3",
+		"@nestjs/common": "^11.2.14",
+		"@nestjs/core": "^11.2.14",
+		"@nestjs/platform-express": "^11.2.14",
+		"@nestjs/swagger": "^11.4.8",
+		"@types/node": "^24.19.5",
+		"@types/react": "^19.3.4",
+		"@types/react-dom": "^19.3.0",
+		"@types/supertest": "^7.2.1",
+		"dotenv": "^18.0.10",
+		"next": "^16.5.3",
+		"nodemailer": "^10.6.10",
+		"pg": "^8.23.1",
+		"react": "^19.3.1",
+		"react-dom": "^19.3.1",
+		"reflect-metadata": "^0.2.2",
+		"rxjs": "^7.8.2",
+		"sharp": "^0.35.6",
+		"supertest": "^7.3.2",
+		"typescript": "^5.9.3",
+		"web-push": "^4.0.0",
+		"zod": "^4.6.7"
+	},
+	"scripts": {
+		"test": "tsc && node dist/main.test.js",
+		"api": "tsc && node -r ./keys.cjs dist/main.js",
+		"web": "next dev apps/web --webpack -H 127.0.0.1",
+		"build": "next build apps/web --webpack",
+		"check": "biome check apps/api apps/web/app package.json tsconfig.json",
+		"keys": "node keys.cjs",
+		"backup": "tsc && node dist/database.js backup",
+		"restore": "tsc && node dist/database.js restore",
+		"local": "tsc && node local.cjs",
+		"sample": "tsc && node sample.cjs",
+		"invite": "tsc && node dist/invite.js",
+		"worker": "tsc && node dist/notify.js"
+	},
+	"devDependencies": {
+		"@axe-core/playwright": "^4.14.1",
+		"@types/nodemailer": "^8.0.2",
+		"@types/pg": "^8.23.1",
+		"@types/web-push": "^3.6.4",
+		"playwright": "^1.66.1"
+	}
+}
